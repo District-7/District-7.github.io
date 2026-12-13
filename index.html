@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>上条当麻的非日常记录 · District 7</title>
 <meta name="description" content="District7 的个人技术博客——前端、工程化、工具链，以及那些被右手删掉的 bug。">
-<meta name="theme-color" content="#0a0c11">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230a0c11'/%3E%3Ccircle cx='24' cy='24' r='14' fill='none' stroke='%234da3ff' stroke-width='2.5'/%3E%3Cpath d='M24 10 21 20 27 26 22 32 24 38' fill='none' stroke='%23ff4d6d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -39,35 +39,123 @@
 <main id="main">
   <section class="hero" id="top">
     <canvas id="sparks" aria-hidden="true"></canvas>
-    <div class="hero-kanji" aria-hidden="true"><span>幻想殺し</span></div>
-    <div class="hero-grid" aria-hidden="true"></div>
-    <div class="wrap hero-inner">
-      <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>DISTRICT 7 · PERSONAL TECH BLOG · LEVEL 0</p>
-      <h1>上条当麻<span class="dot">。</span></h1>
-      <p class="hero-sub">一个披着「幻想殺し」外皮的个人技术博客。<br>写前端、工程化，以及那些被右手删掉的 bug。</p>
-      <p class="type-line" aria-live="polite"><span id="typewriter"></span><span class="caret" aria-hidden="true">▍</span></p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#posts">阅读技术记事</a>
-        <a class="btn btn-ghost" href="#about">关于本站</a>
+    <div class="hero-collage" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hero-vignette" aria-hidden="true"></div>
+    <div class="wrap portal-shell">
+      <div class="hero-frame">
+        <div class="hero-poster">
+          <span class="poster-overline">とある個人技術ブログ</span>
+          <div class="poster-logo">
+            <span class="poster-toaru">とある</span>
+            <h1 class="poster-name"><span>上条当麻</span><span class="poster-title">非日常记录</span></h1>
+          </div>
+          <p class="poster-sub">A CERTAIN PERSONAL TECH BLOG</p>
+          <div class="poster-meta"><span>DISTRICT 7</span><span>LEVEL 0</span></div>
+          <span class="poster-stamp" aria-hidden="true">不幸</span>
+        </div>
+        <div class="hero-visual">
+          <svg class="district-art" viewBox="0 0 960 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="skyGradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#07182d"/>
+                <stop offset=".48" stop-color="#0c3554"/>
+                <stop offset=".72" stop-color="#2a163e"/>
+                <stop offset="1" stop-color="#080711"/>
+              </linearGradient>
+              <linearGradient id="towerGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#183d5c" stop-opacity=".95"/>
+                <stop offset="1" stop-color="#07101d" stop-opacity="1"/>
+              </linearGradient>
+              <linearGradient id="beamGradient" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#43e6ff" stop-opacity="0"/>
+                <stop offset=".35" stop-color="#43e6ff" stop-opacity=".9"/>
+                <stop offset=".58" stop-color="#ffffff"/>
+                <stop offset=".8" stop-color="#ff509d" stop-opacity=".8"/>
+                <stop offset="1" stop-color="#ff509d" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="haloGradient" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#d8fbff" stop-opacity=".92"/>
+                <stop offset=".25" stop-color="#43e6ff" stop-opacity=".42"/>
+                <stop offset="1" stop-color="#43e6ff" stop-opacity="0"/>
+              </radialGradient>
+              <pattern id="windowGrid" width="26" height="20" patternUnits="userSpaceOnUse">
+                <rect x="3" y="5" width="9" height="3" fill="#73edff" opacity=".5"/>
+                <rect x="16" y="5" width="2" height="3" fill="#ffdf78" opacity=".28"/>
+              </pattern>
+              <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <rect width="960" height="560" fill="url(#skyGradient)"/>
+            <circle cx="728" cy="187" r="186" fill="url(#haloGradient)"/>
+            <circle cx="728" cy="187" r="88" fill="none" stroke="#79efff" stroke-opacity=".26"/>
+            <circle cx="728" cy="187" r="118" fill="none" stroke="#79efff" stroke-opacity=".12" stroke-dasharray="3 9"/>
+            <g opacity=".18" stroke="#b9f7ff" stroke-width="1">
+              <path d="M0 96h960M0 176h960M0 256h960M0 336h960M0 416h960M0 496h960"/>
+              <path d="M96 0v560M192 0v560M288 0v560M384 0v560M480 0v560M576 0v560M672 0v560M768 0v560M864 0v560"/>
+            </g>
+            <g opacity=".52">
+              <path d="M0 332 78 306l54 16 82-62 54 56 71-23 60 50 74-82 57 40 73-24 98 40 61-15 99 55 72-18 57 45v130H0Z" fill="#0c2641"/>
+              <path d="M0 370 108 346l88 18 76-43 83 52 95-33 89 68 87-48 90 45 87-71 87 46 100-38v178H0Z" fill="#050c16"/>
+            </g>
+            <g>
+              <rect x="112" y="248" width="116" height="250" fill="url(#towerGradient)" stroke="#3a7c9d" stroke-opacity=".26"/>
+              <rect x="126" y="274" width="88" height="196" fill="url(#windowGrid)" opacity=".65"/>
+              <path d="M168 248V210h12v38" fill="#173750"/>
+              <rect x="266" y="300" width="88" height="198" fill="url(#towerGradient)" stroke="#3a7c9d" stroke-opacity=".2"/>
+              <rect x="276" y="318" width="68" height="152" fill="url(#windowGrid)" opacity=".53"/>
+              <rect x="596" y="272" width="126" height="226" fill="url(#towerGradient)" stroke="#d65b9d" stroke-opacity=".2"/>
+              <rect x="610" y="296" width="98" height="178" fill="url(#windowGrid)" opacity=".6"/>
+              <rect x="766" y="234" width="94" height="264" fill="url(#towerGradient)" stroke="#3a7c9d" stroke-opacity=".2"/>
+              <rect x="778" y="258" width="70" height="216" fill="url(#windowGrid)" opacity=".52"/>
+              <path d="M614 272 659 210l45 62" fill="none" stroke="#56dff3" stroke-opacity=".32" stroke-width="2"/>
+              <path d="M782 234 813 178l31 56" fill="none" stroke="#ff6ea9" stroke-opacity=".24" stroke-width="2"/>
+            </g>
+            <g fill="#03060b">
+              <path d="M0 548h960v12H0z"/>
+              <path d="M0 526c118-20 198 6 294-8 88-13 162 16 248-2 116-24 222 10 418-8v52H0Z"/>
+              <path d="M74 504v-58h8v58M356 516v-72h6v72M874 508v-62h7v62"/>
+            </g>
+            <g filter="url(#neonGlow)">
+              <path d="M-20 470C180 428 285 324 462 356c178 32 235-125 518-218" fill="none" stroke="url(#beamGradient)" stroke-width="5"/>
+              <path d="M-10 454C184 416 300 318 470 350c168 32 240-116 510-203" fill="none" stroke="#9bf6ff" stroke-opacity=".34" stroke-width="1.4"/>
+              <path d="M544 40 492 180l61-21-52 142 122-164-62 20 54-117Z" fill="none" stroke="#ff5b9d" stroke-opacity=".55" stroke-width="2"/>
+            </g>
+            <g opacity=".82">
+              <text x="46" y="92" fill="#eafcff" font-family="'Yu Mincho','Noto Serif SC',serif" font-size="42" letter-spacing="12">第七学区</text>
+              <text x="46" y="122" fill="#79e7ff" font-family="'Segoe UI',sans-serif" font-size="11" letter-spacing="5">ACADEMY CITY / 07</text>
+              <text x="790" y="512" fill="#ff8ebb" font-family="'Yu Mincho',serif" font-size="16" letter-spacing="7" text-anchor="middle">幻想殺し</text>
+            </g>
+          </svg>
+          <div class="visual-shade" aria-hidden="true"></div>
+          <div class="visual-copy">
+            <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>DISTRICT 7 · PERSONAL TECH BLOG · LEVEL 0</p>
+            <p class="hero-sub">写前端、工程化，以及那些被右手删掉的 bug。</p>
+            <p class="type-line" aria-live="polite"><span id="typewriter"></span><span class="caret" aria-hidden="true">▍</span></p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#posts">阅读技术记事</a>
+              <a class="btn btn-ghost" href="#about">关于本站</a>
+            </div>
+          </div>
+        </div>
       </div>
-      <dl class="stats">
-        <div class="stat">
-          <dt>不幸指数</dt>
-          <dd><span class="num" data-count="99.9">0</span><span class="unit">%</span></dd>
+      <div class="hero-lower">
+        <div class="hero-intro">
+          <p class="section-kicker">PERSONAL ARCHIVE / 2026</p>
+          <p class="hero-lead">一个披着「幻想殺し」外皮的个人技术博客。<br>左边是记录，右边是还没被解释清楚的异常。</p>
         </div>
-        <div class="stat">
-          <dt>今日 Bug</dt>
-          <dd><span class="num" data-count="3">0</span><span class="unit">个</span></dd>
-        </div>
-        <div class="stat">
-          <dt>咖啡库存</dt>
-          <dd><span class="num" data-count="0">0</span><span class="unit">杯</span></dd>
-        </div>
-        <div class="stat">
-          <dt>待办事项</dt>
-          <dd><span class="letter">∞</span><span class="unit">条</span></dd>
-        </div>
-      </dl>
+        <dl class="stats">
+          <div class="stat"><dt>不幸指数</dt><dd><span class="num" data-count="99.9">0</span><span class="unit">%</span></dd></div>
+          <div class="stat"><dt>今日 Bug</dt><dd><span class="num" data-count="3">0</span><span class="unit">个</span></dd></div>
+          <div class="stat"><dt>咖啡库存</dt><dd><span class="num" data-count="0">0</span><span class="unit">杯</span></dd></div>
+          <div class="stat"><dt>待办事项</dt><dd><span class="letter">∞</span><span class="unit">条</span></dd></div>
+        </dl>
+      </div>
+      <div class="hero-dots" aria-hidden="true"><span class="is-active"></span><span></span><span></span><span></span></div>
     </div>
     <div class="scroll-hint" aria-hidden="true">SCROLL <span>↓</span></div>
   </section>
@@ -75,8 +163,10 @@
   <section class="section posts" id="posts">
     <div class="wrap">
       <header class="section-head">
-        <p class="section-kicker">NOTES FROM DISTRICT 7</p>
-        <h2>技术记事</h2>
+        <div class="section-head-main">
+          <p class="section-kicker">NOTES FROM DISTRICT 7</p>
+          <h2>技术记事</h2>
+        </div>
         <p class="section-desc">前端、工程化与工具链。大部分是踩坑记录，小部分是被坑之后的复盘。</p>
       </header>
 
@@ -170,8 +260,10 @@
   <section class="section tags-section" id="tags">
     <div class="wrap">
       <header class="section-head">
-        <p class="section-kicker">INDEX</p>
-        <h2>标签</h2>
+        <div class="section-head-main">
+          <p class="section-kicker">INDEX</p>
+          <h2>标签</h2>
+        </div>
       </header>
       <div class="tag-cloud">
         <button class="tag-pill" type="button" data-filter-jump="前端">前端 <span>02</span></button>
