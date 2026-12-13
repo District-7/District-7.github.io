@@ -12,7 +12,7 @@
     document.body.classList.toggle('light', light);
     if (themeIcon) themeIcon.textContent = light ? '夜' : '昼';
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', light ? '#f3f1ea' : '#0a0c11');
+    if (meta) meta.setAttribute('content', light ? '#f5f1e8' : '#000000');
   }
 
   var savedTheme = null;
