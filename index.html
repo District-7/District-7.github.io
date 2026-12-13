@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上条当麻的非日常记录 · District 7</title>
+<meta name="description" content="District7 的个人技术博客——前端、工程化、工具链，以及那些被右手删掉的 bug。">
+<meta name="theme-color" content="#0a0c11">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230a0c11'/%3E%3Ccircle cx='24' cy='24' r='14' fill='none' stroke='%234da3ff' stroke-width='2.5'/%3E%3Cpath d='M24 10 21 20 27 26 22 32 24 38' fill='none' stroke='%23ff4d6d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="District 7 首页">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="15.5" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M24 8.5 21 19 27 25.5 22 32 24 39.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8.5 24 15 21M39.5 24 33 27" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text">
+        <strong>District 7</strong>
+        <small>上条当麻的非日常记录</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#posts">技术记事</a>
+      <a href="#about">关于</a>
+      <a href="#tags">标签</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换昼夜模式" title="切换昼夜模式">
+        <span class="theme-icon" aria-hidden="true">昼</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <canvas id="sparks" aria-hidden="true"></canvas>
+    <div class="hero-kanji" aria-hidden="true"><span>幻想殺し</span></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>DISTRICT 7 · PERSONAL TECH BLOG · LEVEL 0</p>
+      <h1>上条当麻<span class="dot">。</span></h1>
+      <p class="hero-sub">一个披着「幻想殺し」外皮的个人技术博客。<br>写前端、工程化，以及那些被右手删掉的 bug。</p>
+      <p class="type-line" aria-live="polite"><span id="typewriter"></span><span class="caret" aria-hidden="true">▍</span></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#posts">阅读技术记事</a>
+        <a class="btn btn-ghost" href="#about">关于本站</a>
+      </div>
+      <dl class="stats">
+        <div class="stat">
+          <dt>不幸指数</dt>
+          <dd><span class="num" data-count="99.9">0</span><span class="unit">%</span></dd>
+        </div>
+        <div class="stat">
+          <dt>今日 Bug</dt>
+          <dd><span class="num" data-count="3">0</span><span class="unit">个</span></dd>
+        </div>
+        <div class="stat">
+          <dt>咖啡库存</dt>
+          <dd><span class="num" data-count="0">0</span><span class="unit">杯</span></dd>
+        </div>
+        <div class="stat">
+          <dt>待办事项</dt>
+          <dd><span class="letter">∞</span><span class="unit">条</span></dd>
+        </div>
+      </dl>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">SCROLL <span>↓</span></div>
+  </section>
+
+  <section class="section posts" id="posts">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="section-kicker">NOTES FROM DISTRICT 7</p>
+        <h2>技术记事</h2>
+        <p class="section-desc">前端、工程化与工具链。大部分是踩坑记录，小部分是被坑之后的复盘。</p>
+      </header>
+
+      <div class="filter-bar" role="group" aria-label="按标签筛选">
+        <button class="filter is-active" type="button" data-filter="all">全部</button>
+        <button class="filter" type="button" data-filter="前端">前端</button>
+        <button class="filter" type="button" data-filter="工程">工程</button>
+        <button class="filter" type="button" data-filter="工具">工具</button>
+        <button class="filter" type="button" data-filter="随笔">随笔</button>
+      </div>
+
+      <div class="post-grid" id="postGrid">
+        <a class="card" href="#post-1" data-tag="前端" data-index="01">
+          <div class="card-top"><span class="tag">前端</span><time datetime="2026-07-12">07.12</time></div>
+          <h3>用 Canvas 画一场不会烧坏显卡的电光</h3>
+          <p>首页那层电光粒子，第一版能让笔记本风扇起飞。以下是把它压回 60fps 的过程：DPR 封顶、粒子预算，以及“看不见就别画”。</p>
+          <span class="card-more">继续阅读 <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="card" href="#post-2" data-tag="工程" data-index="02">
+          <div class="card-top"><span class="tag">工程</span><time datetime="2026-06-30">06.30</time></div>
+          <h3>为什么我把博客搬回了 GitHub Pages</h3>
+          <p>静态站不是最酷的方案，但可能是最适合个人博客的方案。免费、HTTPS、CDN、和 git 工作流天然贴合，代价也一并说清楚。</p>
+          <span class="card-more">继续阅读 <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="card" href="#post-3" data-tag="前端" data-index="03">
+          <div class="card-top"><span class="tag">前端</span><time datetime="2026-06-18">06.18</time></div>
+          <h3>CSS 暗色主题：不只是把背景调黑</h3>
+          <p>纯黑配纯白，读三分钟就眼睛疼。暗色主题真正难的是层级、对比度和克制，以及如何用一套变量同时维护昼夜两套皮肤。</p>
+          <span class="card-more">继续阅读 <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="card" href="#post-4" data-tag="工具" data-index="04">
+          <div class="card-top"><span class="tag">工具</span><time datetime="2026-05-29">05.29</time></div>
+          <h3>一次 git reset 事故，以及我的三条保命规则</h3>
+          <p>凌晨两点，我敲下 git reset --hard，然后听见了自己心跳的声音。reflog 救得回 commit，救不回从未提交的文件。</p>
+          <span class="card-more">继续阅读 <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="card" href="#post-5" data-tag="随笔" data-index="05">
+          <div class="card-top"><span class="tag">随笔</span><time datetime="2026-05-02">05.02</time></div>
+          <h3>Level 0 的调试哲学：先怀疑自己</h3>
+          <p>大多数 bug 不是框架的错，是我上一分钟刚改的那一行。稳定复现、缩小范围、加观测、提假设，顺序不能反。</p>
+          <span class="card-more">继续阅读 <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+
+      <p class="empty-note" id="emptyNote" hidden>这个标签下还没有记事。大概又是不幸吧。</p>
+    </div>
+  </section>
+
+  <section class="section about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-main">
+        <p class="section-kicker">ABOUT THIS BLOG</p>
+        <h2>代码是里子，不幸是外壳</h2>
+        <p class="about-lead">这里是 District7 的个人技术博客。外壳是上条当麻，里面是代码、踩坑记录和一点不服输。</p>
+        <p>主要写前端与工程化：性能、可维护性、开发者体验，以及那些“明明能跑但总觉得不对”的地方。偶尔也会碰后端和命令行工具。我相信能跑不是终点，能解释清楚为什么能跑才是。</p>
+        <p>博客里的「上条当麻」只是一个叙述者。他负责吐槽不幸，我负责把问题复现、定位、修掉，然后写下来。如果某篇文章刚好帮你少踩一个坑，那这只右手就算没白伸。</p>
+        <blockquote class="quote">
+          <p>「この不幸は、誰かの幸せのために。」</p>
+          <cite>—— 也可能是某个凌晨三点的 commit message</cite>
+        </blockquote>
+      </div>
+      <aside class="profile" aria-label="博客档案">
+        <div class="profile-head">
+          <span class="profile-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M24 8.5 21 19 27 25.5 22 32 24 39.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <strong>District 7</strong>
+            <small>かみじょう とうま · tech notes</small>
+          </div>
+        </div>
+        <dl class="profile-list">
+          <div><dt>博客</dt><dd>District7.github.io</dd></div>
+          <div><dt>定位</dt><dd>个人技术博客</dd></div>
+          <div><dt>主战场</dt><dd>前端 / 工程化</dd></div>
+          <div><dt>等级</dt><dd>Level 0（自称全栈）</dd></div>
+          <div><dt>常用</dt><dd>TypeScript · Node · Git</dd></div>
+          <div><dt>口头禅</dt><dd>「不幸だ——」</dd></div>
+          <div><dt>更新频率</dt><dd>不定期，取决于 bug 数量</dd></div>
+          <div><dt>托管</dt><dd>GitHub Pages</dd></div>
+        </dl>
+        <p class="profile-note">本站为《魔法禁书目录》同人主题，与官方无关。</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section tags-section" id="tags">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="section-kicker">INDEX</p>
+        <h2>标签</h2>
+      </header>
+      <div class="tag-cloud">
+        <button class="tag-pill" type="button" data-filter-jump="前端">前端 <span>02</span></button>
+        <button class="tag-pill" type="button" data-filter-jump="工程">工程 <span>01</span></button>
+        <button class="tag-pill" type="button" data-filter-jump="工具">工具 <span>01</span></button>
+        <button class="tag-pill" type="button" data-filter-jump="随笔">随笔 <span>01</span></button>
+        <button class="tag-pill" type="button" data-filter-jump="all">全部记事 <span>05</span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-quote">「这个 bug，就由我的右手来删掉。」</p>
+    <p>今日第 <span id="misfortuneCount">1</span> 次不幸 · 一个披着上条当麻外皮的个人技术博客。</p>
+    <p class="footer-small">District 7 · TECH NOTES · <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<article class="reader" id="post-1" aria-labelledby="p1-title">
+  <a class="reader-backdrop" href="#" aria-label="关闭文章"></a>
+  <div class="reader-panel" role="dialog" aria-modal="true">
+    <header class="reader-head">
+      <span class="tag">前端</span><time datetime="2026-07-12">2026.07.12</time><span>约 5 分钟</span>
+      <a class="reader-close" href="#" aria-label="关闭">×</a>
+    </header>
+    <h2 id="p1-title">用 Canvas 画一场不会烧坏显卡的电光</h2>
+    <p class="reader-lead">首页那层电光粒子，第一版能让笔记本风扇起飞。下面是把它压回 60fps 的过程。</p>
+    <div class="prose">
+      <p>这个博客的首页背景是一层 Canvas 粒子：蓝色光点缓慢上浮，偶尔劈下一道红色电弧。第一版写完，效果很满意，直到我合上编辑器，听见风扇像要起飞。</p>
+      <p>问题不复杂：每帧都在给几十个粒子设置 <code>shadowBlur</code>，画布按 CSS 尺寸直接创建，粒子数量写死成 120 个，而且页面滚到「关于」之后，<code>requestAnimationFrame</code> 还在后台全速跑。视觉上没人看得见，电费照付。</p>
+      <p>第一刀是 DPR。Canvas 的像素尺寸和 CSS 尺寸不是一回事；在 2x 屏上不处理，线条会糊，处理过头又会把渲染量翻四倍。我的做法是封顶 2 倍，再用 <code>setTransform</code> 统一坐标。</p>
+      <pre><code>const dpr = Math.min(window.devicePixelRatio || 1, 2);
+const rect = canvas.getBoundingClientRect();
+canvas.width = Math.round(rect.width * dpr);
+canvas.height = Math.round(rect.height * dpr);
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);</code></pre>
+      <p>第二刀是粒子预算。数量不再写死，而是按画布宽度算，每 34px 一个，最少 18 个。小屏幕上粒子少一点，视觉密度反而更稳定。</p>
+      <p>第三刀是「看不见就别画」。用 <code>IntersectionObserver</code> 监听画布是否在视口里，离开就停掉动画循环，回来再重新启动。注意不要在循环里重复调用 <code>requestAnimationFrame</code>，否则会叠加出多条时间线。</p>
+      <pre><code>const io = new IntersectionObserver(([entry]) => {
+  running = entry.isIntersecting;
+  if (running) requestAnimationFrame(loop);
+});
+io.observe(canvas);</code></pre>
+      <p>最后一个反直觉的点：删掉 <code>shadowBlur</code>。发光感不一定来自模糊，半透明圆点叠加、深色背景、少量高亮，已经足够。真正的性能优化往往不是「写得更快」，而是「少做一点」。</p>
+      <p>现在这层背景在 1080p 下稳定 60fps，滚动到文章区会自动停下。它仍然只是装饰，但至少是一个不会打扰阅读的装饰。</p>
+    </div>
+    <footer class="reader-foot"><span>— District 7</span><a href="#">关闭窗口</a></footer>
+  </div>
+</article>
+
+<article class="reader" id="post-2" aria-labelledby="p2-title">
+  <a class="reader-backdrop" href="#" aria-label="关闭文章"></a>
+  <div class="reader-panel" role="dialog" aria-modal="true">
+    <header class="reader-head">
+      <span class="tag">工程</span><time datetime="2026-06-30">2026.06.30</time><span>约 4 分钟</span>
+      <a class="reader-close" href="#" aria-label="关闭">×</a>
+    </header>
+    <h2 id="p2-title">为什么我把博客搬回了 GitHub Pages</h2>
+    <p class="reader-lead">静态站 + GitHub Pages，不是最酷的方案，但可能是最适合个人博客的方案。</p>
+    <div class="prose">
+      <p>这个博客没有构建步骤。<code>index.html</code>、一个 CSS、一个 JS，提交到仓库，GitHub Pages 直接发布。没有 <code>npm install</code>，没有 CI 配置，也没有「半年后回来发现依赖全坏了」的风险。</p>
+      <p>我选它的理由很实际：免费、自带 HTTPS、全球 CDN、和 git 工作流天然贴合。写文章就是改文件、commit、push。对个人博客来说，这套流程已经足够。</p>
+      <p>代价也要说清楚。没有服务端，就没有登录、评论、搜索索引这些「动态」能力；构建有频率限制，仓库和流量也有软上限。写作时大致是每月 100GB 流量、每小时 10 次构建，具体数字以官方文档为准。如果你的站点需要 SSR 或重度后台，Pages 不是答案。</p>
+      <p>两个容易踩的细节：</p>
+      <ul>
+        <li>仓库根目录放一个空的 <code>.nojekyll</code>，跳过 Jekyll 处理，避免以下划线开头的文件被忽略，也能让静态文件原样发布。</li>
+        <li>绑定自定义域名后，记得在仓库设置里开启 Enforce HTTPS，否则证书生效前会有一段时间的裸 HTTP。</li>
+      </ul>
+      <p>评论可以用 giscus 这类基于 GitHub Discussions 的方案补上，搜索可以交给浏览器或客户端索引。它们都不是必需品，先让「写」这件事跑起来更重要。</p>
+      <p>所以这不是一个「最佳实践」宣言，只是一次取舍：用一点动态能力，换一个几乎不需要维护的发布链路。对个人技术博客来说，这笔交易很划算。</p>
+    </div>
+    <footer class="reader-foot"><span>— District 7</span><a href="#">关闭窗口</a></footer>
+  </div>
+</article>
+
+<article class="reader" id="post-3" aria-labelledby="p3-title">
+  <a class="reader-backdrop" href="#" aria-label="关闭文章"></a>
+  <div class="reader-panel" role="dialog" aria-modal="true">
+    <header class="reader-head">
+      <span class="tag">前端</span><time datetime="2026-06-18">2026.06.18</time><span>约 5 分钟</span>
+      <a class="reader-close" href="#" aria-label="关闭">×</a>
+    </header>
+    <h2 id="p3-title">CSS 暗色主题：不只是把背景调黑</h2>
+    <p class="reader-lead">把背景调黑只是第一步。暗色主题真正难的是层级、对比度和克制。</p>
+    <div class="prose">
+      <p>最早版本的暗色主题只有两行：背景 <code>#000</code>，文字 <code>#fff</code>。看起来「很黑很酷」，读三分钟就开始眼睛疼。纯黑和纯白之间的对比过强，长时间阅读时，视线会在字与背景之间反复拉扯。</p>
+      <p>后来我把颜色拆成三层：页面底色、卡片层、悬浮层。层级不靠阴影，而靠亮度和极细的描边。深色界面里，阴影几乎不可见，1px 的半透明边框反而更可靠。</p>
+      <pre><code>:root {
+  --bg: #0a0c11;
+  --panel: #12151d;
+  --panel-2: #171b25;
+  --line: rgba(255, 255, 255, 0.09);
+  --text: #e9edf5;
+  --muted: #8b93a7;
+}</code></pre>
+      <p>强调色也要克制。整站只保留一个主色（蓝）和一个危险色（红），金色只用于极少数状态。颜色越多，层级越乱；当所有东西都在强调，就没有东西被强调。</p>
+      <p>正文对比度至少按 WCAG AA 的 4.5:1 来要求自己，次要文字可以低一些，但不能低到「需要眯眼」。我用 <code>color-mix</code> 做透明叠加，让同一个色值在深色和浅色主题下都能自然过渡。</p>
+      <p>两个现代 CSS 的小便利：<code>:has()</code> 可以在文章弹层打开时锁住页面滚动，不需要额外的 JS class；<code>prefers-reduced-motion</code> 则让所有动画在系统设置里被一键关掉。它们不是炫技，是让页面更懂用户。</p>
+      <pre><code>body:has(.reader:target) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; }
+}</code></pre>
+      <p>最后是浅色主题。它不是把颜色反过来，而是重新选一套亮度关系。切换按钮只改一个 class，所有颜色通过变量重算。这样维护成本最低，也不会出现「某个角落忘了改」的尴尬。</p>
+      <p>暗色主题的核心不是黑，是层级与克制。这句话对代码结构同样适用。</p>
+    </div>
+    <footer class="reader-foot"><span>— District 7</span><a href="#">关闭窗口</a></footer>
+  </div>
+</article>
+
+<article class="reader" id="post-4" aria-labelledby="p4-title">
+  <a class="reader-backdrop" href="#" aria-label="关闭文章"></a>
+  <div class="reader-panel" role="dialog" aria-modal="true">
+    <header class="reader-head">
+      <span class="tag">工具</span><time datetime="2026-05-29">2026.05.29</time><span>约 4 分钟</span>
+      <a class="reader-close" href="#" aria-label="关闭">×</a>
+    </header>
+    <h2 id="p4-title">一次 git reset 事故，以及我的三条保命规则</h2>
+    <p class="reader-lead">凌晨两点，我敲下 git reset --hard，然后听见了自己心跳的声音。</p>
+    <div class="prose">
+      <p>那天在调暗色主题，改到一半想「先回到干净状态再重来」。手指比脑子快，<code>git reset --hard</code> 回车。终端很安静，编辑器里的未提交改动瞬间消失。</p>
+      <p>更糟的是，我没有开自动保存的历史记录，也没有先建分支。第一反应是上网搜「git reset 恢复」，答案大多指向 <code>reflog</code>——但 reflog 只救得回 commit，救不回从未提交的工作区文件。</p>
+      <p>最后靠编辑器的 local history 找回了大半，剩下的部分重写。损失不算致命，但足够让我给自己立三条规矩。</p>
+      <ul>
+        <li>动手前先看 <code>git status</code>。有未提交改动，就先 <code>git stash push -u -m "wip: xxx"</code>，或者直接开一个临时分支。</li>
+        <li>任何 reset 之前，先 <code>git branch backup/xxx</code>，给当前 HEAD 留一个名字。</li>
+        <li>重要改动小步提交，commit message 写清楚「为什么」，而不是「改了什么」。</li>
+      </ul>
+      <pre><code>git stash push -u -m "wip: dark theme"
+git switch -c backup/before-reset
+git reflog</code></pre>
+      <p>reflog 是好东西，但它不是后悔药。它记录的是 HEAD 的移动，不是文件系统的时光机。真正可靠的保险，仍然是频繁提交和分支。</p>
+      <p>现在我的习惯是：只要改动超过十分钟，就先 commit 一次，哪怕 message 是 <code>wip</code>。丑一点没关系，丢了才难受。</p>
+      <p>git 不是撤销键，是时间机器。上车之前，先系好安全带。</p>
+    </div>
+    <footer class="reader-foot"><span>— District 7</span><a href="#">关闭窗口</a></footer>
+  </div>
+</article>
+
+<article class="reader" id="post-5" aria-labelledby="p5-title">
+  <a class="reader-backdrop" href="#" aria-label="关闭文章"></a>
+  <div class="reader-panel" role="dialog" aria-modal="true">
+    <header class="reader-head">
+      <span class="tag">随笔</span><time datetime="2026-05-02">2026.05.02</time><span>约 4 分钟</span>
+      <a class="reader-close" href="#" aria-label="关闭">×</a>
+    </header>
+    <h2 id="p5-title">Level 0 的调试哲学：先怀疑自己</h2>
+    <p class="reader-lead">大多数 bug 不是框架的错，也不是同事的错，是我上一分钟刚改的那一行。</p>
+    <div class="prose">
+      <p>调试这件事，技术只占一半，另一半是顺序。我的默认顺序是：先怀疑自己，再怀疑边界，最后才怀疑框架和运行环境。</p>
+      <p>先怀疑自己，意思是看最近改了什么。<code>git diff</code> 往往比任何调试器都快。如果问题是这次改动之后出现的，答案大概率就在 diff 里；如果一直存在，才值得往外看。</p>
+      <p>再怀疑边界：输入为空、编码不对、时区差八小时、缓存没清、依赖版本不一致、只在 2x 屏复现。这些「无聊」的问题占了真实 bug 的大多数，而且往往比框架 bug 更容易验证。</p>
+      <p>我的最小流程是：稳定复现 → 缩小范围 → 加观测 → 提出一个可证伪的假设 → 验证 → 补回归测试。顺序不能反。没有复现就开始猜，等于在黑暗里换灯泡。</p>
+      <p>还有一个心态问题：不要一次改五个地方。改一个，验证一次。一次改太多，即使问题消失了，你也不知道是哪一处起的作用——下次它还会以另一种方式回来。</p>
+      <p>最后接受一个事实：bug 不会消失，只会转移。修好一个，可能引入两个。这不是失败，是复杂度的守恒。右手可以删掉不合理的假设，但删不掉系统本身的复杂。</p>
+      <p>所以，先怀疑自己。这不是自卑，是效率最高的排查路径。</p>
+    </div>
+    <footer class="reader-foot"><span>— District 7</span><a href="#">关闭窗口</a></footer>
+  </div>
+</article>
+
+<script src="main.js"></script>
+</body>
+</html>
