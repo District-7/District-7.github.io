@@ -2,8 +2,8 @@
 
 **个人技术博客** —— 用上条当麻作为视觉与叙述外壳，内容聚焦前端、工程化、工具链与调试复盘。
 
-- 线上站点：<https://malus-risus.github.io/District7-blog/>
-- 部署仓库（公开）：<https://github.com/Malus-risus/District7-blog>
+- 线上站点：<https://district-7.github.io/>
+- 部署仓库（公开）：<https://github.com/District-7/District-7.github.io>
 - 源码仓库（私有）：`Malus-risus/District7.github.io`
 
 ## 仓库结构
@@ -12,10 +12,14 @@
 
 | 仓库 | 可见性 | 用途 |
 | --- | --- | --- |
-| `District7.github.io` | Private | 源码、草稿与历史记录 |
-| `District7-blog` | Public | GitHub Pages 实际部署内容 |
+| `Malus-risus/District7.github.io` | Private | 源码、草稿与历史记录 |
+| `District-7/District-7.github.io` | Public | GitHub Pages 实际部署内容 |
 
 公开部署仓库只包含可运行的静态站点文件，因此 HTML/CSS/JS 本身仍可被访问；私有源码仓库隐藏的是仓库入口、提交历史与草稿。
+
+## 关于域名
+
+GitHub Pages 的组织站点域名由组织名决定，`District-7` 对应的地址是 <https://district-7.github.io/>。无连字符的 `District7.github.io` 属于其他已存在的 GitHub 账号，无法通过本组织获得；如需无连字符地址，只能绑定自定义域名。
 
 ## 内容
 
@@ -48,7 +52,7 @@ python -m http.server 8080
 
 ## 发布
 
-修改源码后，将 `index.html`、`style.css`、`main.js`、`404.html`、`.nojekyll` 同步到公开部署仓库的 `main` 分支，GitHub Pages 会自动重新构建。
+修改源码后，将 `index.html`、`style.css`、`main.js`、`404.html`、`.nojekyll` 同步到本仓库的 `main` 分支，GitHub Pages 会自动重新构建。
 
 ## 说明
 
