@@ -1,8 +1,21 @@
-# District7.github.io
+# 上条当麻的非日常记录 · District 7
 
-**上条当麻主题的个人技术博客** —— 「上条当麻的非日常记录」。
+**个人技术博客** —— 用上条当麻作为视觉与叙述外壳，内容聚焦前端、工程化、工具链与调试复盘。
 
-用上条当麻作为视觉与叙述外壳，内容聚焦前端、工程化、工具链与调试复盘。纯静态单页站点，无构建步骤、无第三方依赖，由 GitHub Pages 直接托管。
+- 线上站点：<https://malus-risus.github.io/District7-blog/>
+- 部署仓库（公开）：<https://github.com/Malus-risus/District7-blog>
+- 源码仓库（私有）：`Malus-risus/District7.github.io`
+
+## 仓库结构
+
+采用「私有源码 + 公开部署」两层结构：
+
+| 仓库 | 可见性 | 用途 |
+| --- | --- | --- |
+| `District7.github.io` | Private | 源码、草稿与历史记录 |
+| `District7-blog` | Public | GitHub Pages 实际部署内容 |
+
+公开部署仓库只包含可运行的静态站点文件，因此 HTML/CSS/JS 本身仍可被访问；私有源码仓库隐藏的是仓库入口、提交历史与草稿。
 
 ## 内容
 
@@ -19,7 +32,7 @@
 python -m http.server 8080
 ```
 
-然后访问 http://localhost:8080 。
+然后访问 <http://localhost:8080> 。
 
 ## 结构
 
@@ -32,6 +45,10 @@ python -m http.server 8080
 ├── style.css
 └── main.js
 ```
+
+## 发布
+
+修改源码后，将 `index.html`、`style.css`、`main.js`、`404.html`、`.nojekyll` 同步到公开部署仓库的 `main` 分支，GitHub Pages 会自动重新构建。
 
 ## 说明
 
